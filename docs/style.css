@@ -1,0 +1,85 @@
+:root{color-scheme:light;--sky:#aef7f6;--sand:#fbb563;--ink:#2a1a4a;--purple:#573a8c;--brown:#4a2412;--cream:#fff6e2;--hot:#ffd84d;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:500 18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Titan One",Nunito,system-ui,sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,10.5vw,158px);color:#fff;-webkit-text-stroke:clamp(8px,1vw,14px) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 7px 0 var(--ink))}
+h2{font-size:clamp(38px,6.4vw,88px)}
+h3{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:800}
+p{margin:0;max-width:56ch}a{color:inherit}img{display:block;max-width:100%}
+.in{max-width:1240px;margin:auto;position:relative}.band{padding:clamp(64px,9vw,130px) var(--pad);position:relative}
+.stack{display:grid;gap:20px;justify-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,90px);align-items:start}
+.small{font-size:16px}
+.btn,button{font:800 19px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:12px 28px;border:4px solid var(--ink);border-radius:18px;background:var(--hot);color:var(--ink);text-decoration:none;box-shadow:0 7px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 var(--ink)}.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+:focus-visible{outline:4px solid #d8401f;outline-offset:3px}
+
+/* Playable hero */
+#top{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--sky)}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+nav{position:absolute;z-index:3;top:0;left:0;padding:16px var(--pad);display:flex;flex-wrap:wrap;gap:8px 10px;font-weight:800}
+nav a{background:#fff;border-radius:12px;padding:8px 14px!important;text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.title{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,70px);display:grid;gap:20px;pointer-events:none;transition:opacity .35s,transform .45s}
+.title p{background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;justify-self:start;font-size:clamp(17px,1.5vw,21px);max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.title a,.title button{pointer-events:auto}
+.playing .title{opacity:0;transform:translateY(60px);visibility:hidden;transition:opacity .35s,transform .45s,visibility 0s .45s}
+.hud{position:absolute;z-index:2;inset:auto var(--pad) 26px;display:none;justify-content:space-between;align-items:end;gap:16px;pointer-events:none}
+.playing .hud{display:flex}.hud button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.score{font:clamp(40px,7vw,86px)/.9 "Titan One",Nunito,sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+.score small{display:block;font-size:20px;-webkit-text-stroke-width:5px;margin-top:10px}
+.tips{position:absolute;z-index:2;top:64px;left:var(--pad);right:var(--pad);display:none;pointer-events:none}
+.playing .tips{display:block}.tips span{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+.tips .touch{display:none}@media(hover:none){.tips .touch{display:inline-block}.tips .mouse{display:none}}
+.right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+.btn.push{background:#8a4b22;color:#fff}
+
+/* Keys */
+.sand{background:var(--sand);overflow:hidden}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin:48px 0 0}
+.key{display:grid;gap:16px;align-content:start}
+.key kbd{display:grid;place-items:center;height:104px;border:4px solid var(--ink);border-radius:20px;background:#fff;box-shadow:0 12px 0 var(--ink);font:clamp(26px,3vw,42px)/1 "Titan One",Nunito,sans-serif;transition:transform .08s,box-shadow .08s,background .08s}
+.key.hit kbd{transform:translateY(10px);box-shadow:0 2px 0 var(--ink);background:var(--hot)}
+.splat{position:absolute;pointer-events:none;fill:#5a2d12;animation:plop .22s ease-out}
+@keyframes plop{from{transform:scale(.2) rotate(var(--r))}}
+
+/* Rocket climb */
+#climb{height:420vh;position:relative;background:#0b0820}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%}
+.meter{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);text-align:right;color:#fff;font-size:clamp(80px,19vw,300px);-webkit-text-stroke:clamp(8px,1vw,14px) var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+.meter small{display:block;font-size:clamp(18px,2vw,30px);line-height:1.2;-webkit-text-stroke-width:6px;margin-top:12px}
+.say{position:absolute;left:var(--pad);bottom:9vh;color:#fff;max-width:min(560px,82vw);opacity:0;transform:translateY(30px);transition:opacity .3s,transform .4s}
+.say.on{opacity:1;transform:none}.say p{background:var(--ink);padding:10px 16px;border-radius:14px;margin-top:16px}
+.say h2{-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;font-size:clamp(36px,5.6vw,80px)}
+
+/* Lunch */
+.brown{background:var(--brown);color:#ffeeda}
+.lunch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-bottom:clamp(48px,7vw,90px)}
+#eat{border:0;background:none;padding:0;width:min(400px,100%);justify-self:center;color:inherit}
+#eat svg{width:100%;display:block;transition:transform .12s;overflow:visible}#eat:hover svg{transform:rotate(-3deg) scale(1.03)}#eat:active svg{transform:scale(.92)}
+.bar{height:46px;width:100%;border:5px solid #ffeeda;border-radius:16px;display:flex;overflow:hidden;background:#201008}
+.bar i{display:block;background:#58c800;transition:flex-basis .35s;flex:0 0 50%}
+.bar b{display:block;flex:1;background:repeating-linear-gradient(-45deg,#f6b21b 0 12px,#c5862a 12px 24px)}
+.shots{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+figure{margin:0;position:relative;border-radius:24px;overflow:hidden}figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}figure:hover img{transform:scale(1.05)}
+figure:first-child{grid-row:span 2}figure:nth-child(2) img{object-position:50% 100%;transform-origin:50% 100%}figure:nth-child(2) figcaption{bottom:auto;top:14px}
+figcaption{position:absolute;left:14px;bottom:14px;right:14px}figcaption span{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+
+.purple{background:var(--purple);color:#fff}
+.no{font-size:clamp(120px,24vw,360px);color:var(--hot);line-height:.8}
+table{width:100%;border-collapse:collapse}th,td{padding:15px 12px 15px 0;text-align:left;vertical-align:top;border-top:3px solid rgba(255,255,255,.25)}
+thead th{border:0;font-weight:800}tbody th{font-weight:500}td{font-weight:800}
+.cream{background:var(--cream)}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:34px}
+ol>li{counter-increment:s;display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px}
+ol>li::before{content:counter(s);font:84px/.8 "Titan One",Nunito,sans-serif;color:var(--purple)}
+code{font:600 .9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#e6dcfb;padding:36px var(--pad)}
+@media(max-width:900px){.split,.lunch{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}figure{aspect-ratio:4/3}figure:first-child{grid-row:auto}.keys{gap:26px 12px}.key kbd{height:82px;font-size:23px}.key{font-size:16px}.meter{top:32%}ol>li{grid-template-columns:52px minmax(0,1fr)}ol>li::before{font-size:60px}.hud{align-items:end}.right{flex-direction:column;align-items:flex-end}}
+html.calm{scroll-behavior:auto}.calm *{transition:none!important;animation:none!important}.calm #climb{height:100svh}
+#motion{border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:18px;padding:8px 14px}#motion[hidden]{display:none}
+@media(max-width:900px){.playing nav{display:none}.tips{top:18px}}

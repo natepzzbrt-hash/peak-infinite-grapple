@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinite Grapple for PEAK</title>
+<meta name="description" content="A free PEAK mod: an infinite grappling hook with real swinging, plus poop, eating it, and a diarrhea rocket. Play a tiny version on the page.">
+<meta property="og:title" content="Infinite Grapple for PEAK">
+<meta property="og:description" content="Swing anywhere, any distance. Also there is a diarrhea rocket.">
+<meta property="og:image" content="https://natepzzbrt-hash.github.io/peak-infinite-grapple/img/rocket.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2v18M16 20c-7 0-10-4-10-9M16 20c7 0 10-4 10-9M16 20v9' fill='none' stroke='%23573a8c' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>(()=>{let on=null;try{on=localStorage.getItem('grapple-motion')}catch{}const r=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.toggle('calm',r&&on!=='on');document.documentElement.dataset.reduce=r?1:0})()</script>
+</head>
+<body>
+<header id="top">
+<canvas id="game" aria-label="A small game: a purple scout swings between floating rocks on a rope"></canvas>
+<nav aria-label="Sections"><a href="#controls">Controls</a><a href="#friends">Do friends need it?</a><a href="#install">Install</a><button id="motion" type="button" hidden>Turn on animations</button></nav>
+<div class="title">
+<h1>Infinite Grapple</h1>
+<p>A free PEAK mod. Hook any cliff at any distance and swing like Spider-Man. There is also a diarrhea rocket.</p>
+<div class="row"><a class="btn" href="Install-InfiniteGrapple.bat" download>Get the installer</a><button class="btn alt" id="play" type="button">Swing right here</button></div>
+</div>
+<div class="tips"><span class="mouse">Click a rock to hook, click again to let go. Space reels in. Hold P to push.</span><span class="touch">Tap a rock to hook, tap again to let go. Keep your finger down to reel in.</span></div>
+<div class="hud"><div class="score"><span id="dist">0 m</span><small id="best"></small></div>
+<div class="right"><button class="btn alt" id="mute" type="button">Sound: on</button><button class="btn alt" id="stop" type="button">Stop</button><button class="btn push" id="push" type="button">Hold to push</button></div></div>
+</header>
+
+<section class="band sand" id="controls"><div class="in">
+<h2>Six keys. Zero&nbsp;dignity.</h2>
+<div class="keys">
+<div class="key" data-k="KeyF"><kbd>F</kbd><div><h3>Hook</h3>Press again to let go, then catch the next cliff.</div></div>
+<div class="key" data-k="Space"><kbd>Space</kbd><div><h3>Reel in</h3>Hold it and fly at the hook.</div></div>
+<div class="key" data-k="ControlLeft"><kbd>Ctrl</kbd><div><h3>More rope</h3>Hold for a longer, wider swing.</div></div>
+<div class="key" data-k="KeyP"><kbd>P</kbd><div><h3>Poop</h3>Tap for one. Hold two seconds for the rocket.</div></div>
+<div class="key" data-k="KeyE"><kbd>E</kbd><div><h3>Pick it up</h3>With your bare hands.</div></div>
+<div class="key" data-k="Mouse"><kbd>Click</kbd><div><h3>Eat it</h3>Yes, really.</div></div>
+</div>
+<p style="margin-top:44px">WASD pushes your swing, you keep your speed when you let go, and landing doesn't hurt. The rope has no length limit and costs no stamina.</p>
+</div></section>
+
+<section id="climb" aria-label="The diarrhea rocket"><div class="pin">
+<canvas aria-hidden="true"></canvas>
+<div class="meter big" aria-hidden="true"><span id="alt">0</span><small>metres up</small></div>
+<div class="say"><h2>Hold P too long</h2><p>Two seconds of pushing and there is no going back.</p></div>
+<div class="say"><h2>You are a ragdoll now</h2><p>Five seconds of thrust. You can't steer it and you can't stop it.</p></div>
+<div class="say"><h2>Look what you did to the beach</h2><p>Everything under you gets covered. One launch in our test went this high.</p></div>
+</div></section>
+
+<section class="band brown" id="lunch"><div class="in">
+<div class="lunch">
+<div class="stack"><h2>Hungry? You already made lunch.</h2>
+<p>Three bites take a tenth off your hunger. Go on, click it.</p>
+<div class="bar" role="img" aria-label="Stamina bar with the hunger part in yellow"><i id="stam"></i><b></b></div>
+<p id="taste" aria-live="polite" class="small">Hunger: 50%</p></div>
+<button id="eat" type="button" aria-label="Take a bite"><svg viewBox="0 0 300 260"><defs><mask id="bites"><rect x="-20" y="-20" width="340" height="300" fill="#fff"/><g id="holes"></g></mask></defs><g mask="url(#bites)"><path fill="#8f4f24" d="M150 12c30 8 40 34 28 52 34 4 50 34 34 58 36 4 56 34 42 62 28 12 26 60-14 62H56c-42-2-46-52-10-62-12-30 8-58 40-60-14-26 4-52 36-54 2-26 34-30 28-58z" stroke="#241006" stroke-width="10" stroke-linejoin="round"/><path fill="none" stroke="#c07a42" stroke-width="13" stroke-linecap="round" d="M118 78c18 8 34 6 48-2M90 136c34 14 74 12 104 0M62 200c52 18 124 16 172 0"/><circle cx="118" cy="164" r="7" fill="#e7b13c"/><circle cx="196" cy="222" r="7" fill="#e7b13c"/></g></svg></button>
+</div>
+<div class="shots">
+<figure><img src="img/face.jpg" alt="A purple scout in the sea with brown smears on both cheeks" loading="lazy" width="1000" height="744"><figcaption><span>It stays on your face for three minutes</span></figcaption></figure>
+<figure><img src="img/held.jpg" alt="First-person view of two purple hands holding a coiled poop on the beach" loading="lazy" width="1000" height="609"><figcaption><span>And on your hands</span></figcaption></figure>
+<figure><img src="img/eat.jpg" alt="A scout lifting a poop to their mouth while crumbs fall" loading="lazy" width="1000" height="798"><figcaption><span>Real shots from the game</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band purple" id="friends"><div class="in split">
+<div class="stack"><h2>Do my friends need the mod?</h2><div class="big no">No.</div></div>
+<div class="stack"><p>You can use it in a lobby where nobody else has it. Friends need it only to do these things themselves, or to see the rope and the poop.</p>
+<table><thead><tr><th scope="col">What a friend gets</th><th scope="col">With mod</th><th scope="col">Without</th></tr></thead><tbody>
+<tr><th scope="row">Sees you swing and fly</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Sees you go limp in the rocket</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Sees the rope, poop and smears</th><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Can grapple and poop too</th><td>Yes</td><td>No</td></tr>
+</tbody></table>
+<p class="small">So far the mod has only been tested in solo play. This table comes from how the code works and hasn't been tried in a full lobby yet. PEAK shows a "modded game" notice when you host with any mod.</p></div>
+</div></section>
+
+<section class="band cream" id="install"><div class="in split">
+<div class="stack"><h2>One double-click and you're swinging</h2>
+<a class="btn" href="Install-InfiniteGrapple.bat" download>Get the installer</a>
+<p>Close PEAK and run the file. It finds PEAK through Steam, adds the BepInEx mod loader if you don't have it, and adds the mod. Then start PEAK from Steam.</p>
+<p class="small">Windows may warn you because the file is new and unsigned. It's plain text, so you can right-click it, choose Edit and read what it does. If it can't find PEAK, drag your PEAK folder onto it.</p>
+<p class="small">Version 1.0.0, built for PEAK 3.2.0 on Windows</p></div>
+<div class="stack"><h3>Rather do it by hand?</h3>
+<ol>
+<li><div><h3>Get the mod loader</h3>On the <a href="https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/">BepInExPack PEAK page</a>, choose Manual Download. Copy everything inside its <code>BepInExPack_PEAK</code> folder into your PEAK folder, next to <code>PEAK.exe</code>.</div></li>
+<li><div><h3>Add Infinite Grapple</h3>Download <a href="InfiniteGrapple.zip" download>InfiniteGrapple.zip</a> and copy its <code>BepInEx</code> folder into your PEAK folder. If Windows asks, let it merge the folders.</div></li>
+<li><div><h3>Start PEAK from Steam</h3>Key hints show on screen when you spawn. To change keys, edit <code>BepInEx/config/infinitegrapple.peak.cfg</code> after the first launch.</div></li>
+</ol></div>
+</div></section>
+
+<footer><div class="in stack"><p>To remove the mod, delete the <code>BepInEx/plugins/InfiniteGrapple</code> folder. <a href="https://github.com/natepzzbrt-hash/peak-infinite-grapple">See the source code</a>.</p>
+<p class="small">An unofficial fan mod, not made or endorsed by the makers of PEAK. Built with AI (Claude). Ask your lobby before using it.</p></div></footer>
+<script src="game.js"></script>
+</body>
+</html>
